@@ -98,7 +98,8 @@
   color: #193f2f;
 }
 
-.products-care-guides > h2 {
+.products-care-guides > h2,
+.products-care-posters > h2 {
   margin-bottom: 20px;
   font-size: clamp(1.65rem, 3vw, 2.5rem);
   font-weight: 850;
@@ -110,6 +111,31 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
 }
+
+.products-care-posters { margin-bottom: 28px; }
+
+.products-care-poster {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--products-line);
+  border-radius: 22px;
+  background: #fffdf8;
+  font-weight: 700;
+}
+
+.products-care-poster:hover { border-color: #98b29f; }
+
+.products-care-poster-image {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f2efe6;
+}
+
+.products-care-poster-image img { object-fit: contain; }
 
 .products-care-card {
   --care-surface: #edf4e7;
