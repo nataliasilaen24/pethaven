@@ -33,20 +33,24 @@ export default function Home() {
           <h2 id="home-contact-title">Ada pertanyaan?</h2>
           <p>Kami siap membantu seputar produk dan kebutuhan hewanmu.</p>
         </div>
-        <Link href="/contact" className="home-action">Hubungi Kami</Link>
+        <Link href="/contact" className="home-action">
+          <ContactIcon name="send" />
+          Hubungi Kami
+        </Link>
+        <span className="home-contact-paw" aria-hidden="true"><ContactIcon name="paw" /></span>
       </section>
 
       <footer className="home-footer">
         <div className="home-wrap home-footer-main">
           <Link href="/" className="logo"><BrandMark /> Pet<span>Haven</span></Link>
           <nav aria-label="Navigasi bagian bawah">
-            <Link href="/categories">Categories</Link>
-            <Link href="/products">Products</Link>
-            <Link href="/about">About Us</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/categories">Kategori</Link>
+            <Link href="/products">Produk</Link>
+            <Link href="/about">Tentang Kami</Link>
+            <Link href="/contact">Kontak</Link>
           </nav>
         </div>
-        <div className="home-wrap home-footer-bottom"><small>© 2026 PetHaven. All rights reserved.</small></div>
+        <div className="home-wrap home-footer-bottom"><small>© 2026 PetHaven. Hak cipta dilindungi.</small></div>
       </footer>
     </main>
   );
