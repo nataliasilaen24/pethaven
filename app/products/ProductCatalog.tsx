@@ -18,6 +18,10 @@ const filters = [
 ];
 
 const categoryLabels = new Map(filters.map(({ category, label }) => [category, label]));
+const additionalCategories: Record<string, string> = {
+  "Mainan Anjing": "Mainan Hamster",
+  "Hewan Lainnya": "Mainan Hamster",
+};
 const byName = new Intl.Collator("id", { numeric: true });
 
 const sortProducts: Record<string, (first: CatalogProduct, second: CatalogProduct) => number> = {
@@ -38,7 +42,7 @@ function CatalogControls({ initialCategory, carePosters }: { initialCategory: st
   const [sort, setSort] = useState("featured");
   const query = search.trim().toLowerCase();
   const matches = catalogProducts.filter((product) =>
-    (category === "Semua" || product.category === category) &&
+    (category === "Semua" || product.category === category || product.category === additionalCategories[category]) &&
     product.name.toLowerCase().includes(query),
   ).sort(sortProducts[sort]);
 

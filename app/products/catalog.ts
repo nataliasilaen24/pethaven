@@ -25,6 +25,15 @@ export const productGroups = [
     ],
   },
   {
+    category: "Mainan Hamster",
+    files: [
+      "Set Mainan Kayu Hamster.webp",
+      "Bola Lari Hamster.webp",
+      "Rumah Kayu Hamster dengan Tangga.webp",
+      "Roda Lari Hamster.webp",
+    ],
+  },
+  {
     category: "Makanan Kucing",
     files: [
       "Bolt Tuna Cat Food.webp",
@@ -52,6 +61,15 @@ export const productGroups = [
       "NEOCLEAN Advance Sodium Bentonite.webp",
       "Pet Kingdom.webp",
       "Unicharm Pet Deo Pasir Kucing.webp",
+    ],
+  },
+  {
+    category: "Hewan Lainnya",
+    files: [
+      "Hay Timothy untuk Kelinci.webp",
+      "Pakan Hamster Campuran Biji.webp",
+      "Biji Millet untuk Lovebird.webp",
+      "Pelet Kura-kura Air.webp",
     ],
   },
 ];
