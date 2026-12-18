@@ -241,7 +241,7 @@
 .products-card-info { display: flex; flex: 1; flex-direction: column; padding: 11px 4px 4px; }
 .products-category { color: #4e5e54; font-size: .875rem; }
 .products-category span { filter: grayscale(1); }
-.products-card-info h2 { margin: 4px 0 5px; font-size: 1.02rem; font-weight: 750; overflow-wrap: anywhere; }
+.products-card-info :is(h2, h3) { margin: 4px 0 5px; font-size: 1.02rem; font-weight: 750; overflow-wrap: anywhere; }
 .products-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
 .products-price { color: var(--products-green); font-size: clamp(.875rem, 1.35vw, 1.3rem); font-weight: 800; }
 .products-add { width: 45px; height: 45px; flex: none; border-radius: 13px; color: #fff; background: var(--products-green); box-shadow: 0 3px 6px #315c4335; }

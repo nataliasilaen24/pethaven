@@ -1,12 +1,13 @@
-﻿import Image from "next/image";
+﻿import { storeAddress, storeEmail, whatsappUrl } from "../store-contact";
+import Image from "next/image";
 import ContactForm from "./ContactForm";
 import ContactIcon from "./ContactIcon";
 import "./contact.css";
 
 const methods = [
-  { icon: "mail", title: "Email", description: "Hubungi kami melalui email", label: "hello@pethaven.com", href: "mailto:hello@pethaven.com" },
-  { icon: "whatsapp", title: "WhatsApp", description: "Diskusikan kebutuhan hewan kesayanganmu.", label: "Chat via WhatsApp", href: "https://wa.me/6281234567890" },
-  { icon: "pin", title: "Alamat", description: "Kunjungi toko kami secara langsung", label: "Jl. PetHaven No. 123, Jakarta" },
+  { icon: "mail", title: "Email", description: "Hubungi kami melalui email", label: storeEmail, href: `mailto:${storeEmail}` },
+  { icon: "whatsapp", title: "WhatsApp", description: "Diskusikan kebutuhan hewan kesayanganmu.", label: "Chat via WhatsApp", href: whatsappUrl() },
+  { icon: "pin", title: "Alamat", description: "Kunjungi toko kami secara langsung", label: storeAddress },
 ] as const;
 
 export default function ContactPage() {
@@ -53,7 +54,7 @@ export default function ContactPage() {
             <div className="contact-intro-copy">
               <span className="contact-tag"><ContactIcon name="paw" /> Kirim Pesan untuk Kami</span>
               <h2 id="contact-message-title">Ada Pertanyaan?<br /><em>Kami Siap Membantu!</em></h2>
-              <p>Isi form di samping ini, dan tim kami akan segera menghubungi Anda.</p>
+              <p>Isi formulir dan pilih aplikasi untuk mengirim pesan.</p>
               <p className="contact-motto">Happy Pets,<br /> Happy You!</p>
             </div>
           </div>

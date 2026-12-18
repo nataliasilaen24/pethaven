@@ -1,6 +1,8 @@
 ﻿"use client";
 
+import { whatsappUrl } from "../../store-contact";
 import Image from "next/image";
+import PriceInquiry from "../../components/PriceInquiry";
 import Link from "next/link";
 import { useState } from "react";
 import ContactIcon from "../../contact/ContactIcon";
@@ -38,6 +40,19 @@ export default function CartContents() {
     <div className="cart-layout cart-wrap">
       <section className="cart-items" aria-labelledby="cart-items-title">
         <h2 id="cart-items-title">Produk di Keranjang</h2>
+        {items.length > 0 && (
+          <label className="cart-select-all">
+            <input
+              type="checkbox"
+              checked={selectedItems.length === items.length}
+              ref={(input) => {
+                if (input) input.indeterminate = selectedItems.length > 0 && selectedItems.length < items.length;
+              }}
+              onChange={(event) => setUnchecked(new Set(event.target.checked ? [] : items.map(({ image }) => image)))}
+            />
+            Pilih semua ({selectedItems.length} dari {items.length} jenis produk)
+          </label>
+        )}
         {count === 0 ? (
           <p className="cart-empty">Keranjangmu masih kosong.</p>
         ) : (
@@ -54,7 +69,7 @@ export default function CartContents() {
                 <div className="cart-item-details">
                   <h3>{name}</h3>
                   <p className="cart-category"><span aria-hidden="true">🐾</span> {category === "Pasir kucing yang bagus" ? "Pasir Kucing" : category}</p>
-                  <p className="cart-item-price">{price === undefined ? "Tanyakan harga" : formatCatalogPrice(price)}</p>
+                  <p className="cart-item-price">{price === undefined ? <PriceInquiry name={name} /> : formatCatalogPrice(price)}</p>
                 </div>
                 <div className="cart-item-actions">
                   <div className="cart-quantity" role="group" aria-label={`Jumlah ${name}`}>
@@ -85,7 +100,7 @@ export default function CartContents() {
         {needsPrice && <p className="cart-price-note">Harga {selectedCount - pricedCount} produk perlu dikonfirmasi.</p>}
         {count > 0 && selectedCount === 0 && <p className="cart-price-note">Centang produk yang ingin dipesan.</p>}
         {selectedCount > 0 ? (
-          <a className="cart-order" href={`https://wa.me/6281234567890?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer">
+          <a className="cart-order" href={whatsappUrl(message)} target="_blank" rel="noreferrer">
             <ContactIcon name="whatsapp" /> Pesan via WhatsApp
           </a>
         ) : (

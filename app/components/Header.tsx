@@ -5,19 +5,22 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import BrandMark from "./BrandMark";
 import ProductsCart from "../products/ProductsCart";
+import ProductIcon from "../products/ProductIcon";
+import { useFavorites } from "../favorites/useFavorites";
 
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "Categories", href: "/categories" },
-  { name: "Products", href: "/products" },
-  { name: "About Us", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Beranda", href: "/" },
+  { name: "Kategori", href: "/categories" },
+  { name: "Produk", href: "/products" },
+  { name: "Tentang Kami", href: "/about" },
+  { name: "Kontak", href: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const showCart = pathname === "/products" || pathname === "/products/cart";
+  const { count } = useFavorites();
+  const showCart = pathname === "/products" || pathname === "/products/cart" || pathname === "/favorites";
   const isHome = pathname === "/";
   const headerStyle = isHome ? " home-navbar" : showCart ? " products-navbar" : pathname === "/categories" ? " categories-navbar" : "";
 
@@ -60,6 +63,12 @@ export default function Header() {
       </nav>
 
       <div className="nav-actions">
+        <Link className="nav-favorites" href="/favorites" aria-current={pathname === "/favorites" ? "page" : undefined}
+          aria-label={`Favorit saya (${count})`} title="Favorit saya" onClick={() => setMenuOpen(false)}>
+          <ProductIcon name="heart" filled={count > 0} />
+          <span>Favorit</span>
+          {count > 0 && <b>{count}</b>}
+        </Link>
         {showCart || isHome ? <ProductsCart onNavigate={() => setMenuOpen(false)} /> : <Link
           href="/products#cari-produk"
           className="nav-search"

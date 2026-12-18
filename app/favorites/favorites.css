@@ -1,0 +1,10 @@
+.favorites-page { padding: clamp(32px, 5vw, 74px) 0; }
+.favorites-page header { display: grid; justify-items: center; text-align: center; gap: 10px; }
+.favorites-page header svg { width: 54px; padding: 13px; border-radius: 50%; background: #f9e5e9; color: #a93355; }
+.favorites-page h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; }
+.favorites-page header p { max-width: 46ch; color: #536558; }
+.favorites-page section > h2 { margin: 36px 0 16px; font-size: 1.4rem; font-weight: 750; }
+.favorites-page .pet-gallery { width: 100%; padding: 0; }
+.favorites-page nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.favorites-page nav a { padding: 12px 20px; border-radius: 30px; background: var(--products-green); color: white; font-weight: 650; }
+.favorites-page nav a:hover { background: #204630; }

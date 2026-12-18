@@ -1,3 +1,5 @@
+import { storeEmail } from "../../store-contact";
+import PriceInquiry from "../../components/PriceInquiry";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,7 +50,7 @@ export default async function PetDetailPage({ params }: { params: Promise<{ slug
           <div className="pet-detail-info">
             <div className="pet-detail-brand"><ContactIcon name="paw" /> PetHaven</div>
             <h1 id="pet-name">{pet.name} <ContactIcon name="paw" /></h1>
-            <p className="pet-detail-price">Tanyakan harga</p>
+            <p className="pet-detail-price"><PriceInquiry name={pet.name} /></p>
             <p className="pet-detail-description">Hubungi PetHaven untuk menanyakan lokasi, usia, dan informasi perawatan {pet.name}.</p>
             <div className="pet-detail-actions">
               <a className="primary-button" href={petContactUrl(pet.name)} target="_blank" rel="noreferrer"><ContactIcon name="whatsapp" /> Hubungi WhatsApp</a>
@@ -87,7 +89,7 @@ export default async function PetDetailPage({ params }: { params: Promise<{ slug
         <div>
           <h2>Hubungi Kami</h2>
           <Link href="/contact">Halaman Kontak</Link>
-          <a href="mailto:hello@pethaven.com">hello@pethaven.com</a>
+          <a href={`mailto:${storeEmail}`}>{storeEmail}</a>
         </div>
       </footer>
     </main>
